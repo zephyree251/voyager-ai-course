@@ -5,11 +5,7 @@
 <view class="page {{isDarkMode ? 'dark' : ''}}">
   <!-- ========== Hero 区域 ========== -->
   <view class="hero-section" wx:if="{{trip}}">
-    <image
-      class="hero-cover"
-      src="{{trip.coverImage || 'https://picsum.photos/1080/600?random=' + trip.id}}"
-      mode="aspectFill"
-    />
+    <destination-cover trip="{{trip}}" credit-position="top" />
     <view class="hero-overlay"></view>
 
     <!-- 返回按钮 -->
@@ -40,25 +36,26 @@
     <!-- ========== 统计网格（2x2）========== -->
     <view class="section animate-fade-in">
       <view class="stats-grid">
-        <view class="stat-card card">
+        <view class="stat-card card" bindtap="goToBudget">
           <text class="stat-emoji">💰</text>
-          <text class="stat-val font-lg font-bold text-primary">¥{{budgetSpent}}</text>
-          <text class="stat-sub font-xs text-secondary">总预算 ¥{{budgetTotal}}</text>
+          <text class="stat-val font-lg font-bold text-primary">¥{{budgetTotal}}</text>
+          <text class="stat-sub font-xs text-secondary">总预算 · 已花 ¥{{budgetSpent}} ›</text>
+          <text class="stat-sub font-xs text-secondary">{{budgetEstimateText}}</text>
         </view>
         <view class="stat-card card">
           <text class="stat-emoji">📅</text>
           <text class="stat-val font-lg font-bold text-primary">{{tripDays}}天</text>
           <text class="stat-sub font-xs text-secondary">行程时长</text>
         </view>
-        <view class="stat-card card">
+        <view class="stat-card card" bindtap="goToPlaces">
           <text class="stat-emoji">📍</text>
           <text class="stat-val font-lg font-bold text-primary">{{placesCount}}</text>
           <text class="stat-sub font-xs text-secondary">景点数量</text>
         </view>
-        <view class="stat-card card">
+        <view class="stat-card card" bindtap="goToFood">
           <text class="stat-emoji">🍜</text>
-          <text class="stat-val font-lg font-bold text-primary">{{foodCount}}</text>
-          <text class="stat-sub font-xs text-secondary">美食收藏</text>
+          <text class="stat-val font-lg font-bold text-primary">{{foodRecommendationCount}} 项美食</text>
+          <text class="stat-sub font-xs text-secondary">已收藏 {{foodCount}} 项 ›</text>
         </view>
       </view>
     </view>

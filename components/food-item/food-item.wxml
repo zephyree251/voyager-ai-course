@@ -1,5 +1,5 @@
 <view class="food-card" bind:tap="onTap">
-  <image class="food-image" src="{{food.image}}" mode="aspectFill" lazy-load />
+  <image wx:if="{{food.image}}" class="food-image" src="{{food.image}}" mode="aspectFill" lazy-load />
   <view class="food-info">
     <view class="food-header">
       <text class="food-name">{{food.name}}</text>
@@ -7,7 +7,7 @@
     </view>
     <view class="food-meta">
       <text class="food-price">{{food.priceRange}}</text>
-      <view class="rating">
+      <view class="rating" wx:if="{{food.rating}}">
         <text class="star">★</text>
         <text class="rating-num">{{food.rating}}</text>
       </view>

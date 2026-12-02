@@ -1,0 +1,5 @@
+<image wx:if="{{cover}}" class="destination-cover-image" mode="aspectFill"
+  src="{{cover.url}}" data-url="{{cover.url}}" binderror="onImageError" />
+<view wx:if="{{cover.sourceUrl}}" class="cover-credit {{creditPosition === 'top' ? 'cover-credit-top' : ''}}" catchtap="copySource">
+  <text>{{cover.author}} · {{cover.license}} · 复制来源</text>
+</view>

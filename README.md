@@ -9,7 +9,7 @@
 [![Version](https://img.shields.io/badge/Version-v1.12.0-blue.svg)]()
 [![CI](https://github.com/WuSuBuDuoMing/voyager-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/WuSuBuDuoMing/voyager-ai/actions/workflows/ci.yml)
 
-**[中文文档](README.zh-CN.md)**
+**[中文文档](README.zh-CN.md) · [项目亮点](PROJECT_HIGHLIGHTS.md)**
 
 </div>
 

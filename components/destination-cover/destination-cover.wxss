@@ -1,0 +1,27 @@
+.destination-cover-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cover-credit {
+  position: absolute;
+  right: 16rpx;
+  bottom: 16rpx;
+  z-index: 6;
+  max-width: 65%;
+  padding: 6rpx 14rpx;
+  border-radius: 16rpx;
+  background: rgba(0, 0, 0, .68);
+  color: #fff;
+  font-size: 20rpx;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.cover-credit-top {
+  top: 118rpx;
+  bottom: auto;
+}

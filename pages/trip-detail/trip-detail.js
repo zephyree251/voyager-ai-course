@@ -8,6 +8,10 @@ const moneyUtils = require('../../utils/money-utils')
 const tripUtils = require('../../utils/trip-utils')
 const storageUtils = require('../../utils/storage-utils')
 const tripService = require('../../services/trip-service')
+const { getTotalSpent } = require('../../services/budget-service')
+const { getPlacesForTrip } = require('../../services/place-service')
+const { getFoodByTripId } = require('../../services/food-service')
+const { itineraryCostText } = require('../../utils/itinerary-cost')
 const itineraryService = require('../../services/itinerary-service')
 
 Page({
@@ -28,9 +32,11 @@ Page({
     // 统计
     budgetSpent: '0',
     budgetTotal: '0',
+    budgetEstimateText: '暂无费用估算',
     tripDays: 0,
     placesCount: 0,
     foodCount: 0,
+    foodRecommendationCount: 0,
 
     // 每天的行程预览
     tripPreviewDays: [],
@@ -100,11 +106,11 @@ Page({
       }
 
       // 统计数据
-      const spent = trip.spentBudget || 0
+      const spent = getTotalSpent(tripId)
       const total = trip.totalBudget || 0
       const days = (trip.startDate && trip.endDate) ? dateUtils.getDayCount(trip.startDate, trip.endDate) : 0
-      const places = (trip.places || []).length
-      const foods = (trip.foods || []).length
+      const places = getPlacesForTrip(tripId).length
+      const foods = getFoodByTripId(tripId)
 
       // 列出所有日期，每天预览前四项活动
       const previewDays = (trip.itinerary || []).map((day, idx) => ({
@@ -121,7 +127,7 @@ Page({
       }
 
       // AI 建议
-      const aiTips = this._generateAiTips(trip, status)
+      const aiTips = this._generateAiTips(trip, status, spent)
 
       this.setData({
         trip,
@@ -131,9 +137,11 @@ Page({
         countdownText,
         budgetSpent: moneyUtils.formatMoneyShort(spent),
         budgetTotal: moneyUtils.formatMoneyShort(total),
+        budgetEstimateText: itineraryCostText(trip.itinerary),
         tripDays: days,
         placesCount: places,
-        foodCount: foods,
+        foodCount: foods.filter(food => food.favorite).length,
+        foodRecommendationCount: foods.length,
         tripPreviewDays: previewDays,
         latestDiary,
         aiTips,
@@ -204,7 +212,7 @@ Page({
   /**
    * 根据旅行数据生成 AI 建议
    */
-  _generateAiTips(trip, status) {
+  _generateAiTips(trip, status, spent) {
     const tips = []
 
     if (status === 'upcoming') {
@@ -218,7 +226,7 @@ Page({
     }
 
     if (trip && trip.totalBudget && trip.totalBudget > 0) {
-      const percent = moneyUtils.getBudgetUsagePercent(trip.spentBudget || 0, trip.totalBudget)
+      const percent = moneyUtils.getBudgetUsagePercent(spent, trip.totalBudget)
       if (percent > 80) {
         tips.push({ icon: '⚠️', title: '预算提醒', content: `已使用${percent}%的预算，请注意控制支出。` })
       }

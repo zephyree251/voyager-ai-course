@@ -10,6 +10,8 @@
 
 const { getStorage, setStorage } = require('../utils/storage-utils')
 const { generateId } = require('../utils/mock-utils')
+const { getTripById } = require('./trip-service')
+const { recommendForTrip } = require('./trip-recommendations')
 const STORAGE_KEY = 'places'
 
 /**
@@ -32,12 +34,20 @@ const MOCK_PLACES = [
  * @returns {Promise<Array>} 景点列表
  */
 async function getPlaces(tripId) {
+  return getPlacesForTrip(tripId)
+}
+
+function getPlacesForTrip(tripId) {
   let allPlaces = getStorage(STORAGE_KEY)
   if (!allPlaces) {
     allPlaces = MOCK_PLACES
     setStorage(STORAGE_KEY, allPlaces)
   }
-  return allPlaces.filter(p => p.tripId === tripId)
+  const existing = allPlaces.filter(p => p.tripId === tripId)
+  if (existing.length) return existing
+  const recommended = recommendForTrip(getTripById(tripId), 'sight')
+  if (recommended.length) setStorage(STORAGE_KEY, [...allPlaces, ...recommended])
+  return recommended
 }
 
 /**
@@ -110,6 +120,7 @@ async function toggleVisited(id) {
 
 module.exports = {
   getPlaces,
+  getPlacesForTrip,
   addPlace,
   updatePlace,
   deletePlace,

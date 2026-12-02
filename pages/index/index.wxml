@@ -47,11 +47,7 @@
       </view>
       <view class="countdown-card card" bindtap="goToTripDetail" data-id="{{upcomingTrip.id}}">
         <view class="countdown-cover">
-          <image
-            class="countdown-img"
-            src="{{upcomingTrip.coverImage || 'https://picsum.photos/800/400?random=' + upcomingTrip.id}}"
-            mode="aspectFill"
-          />
+          <destination-cover trip="{{upcomingTrip}}" />
           <view class="countdown-overlay"></view>
           <view class="countdown-badge animate-pulse">
             <text class="countdown-num font-xxl font-bold">{{upcomingTrip.daysLeft}}</text>

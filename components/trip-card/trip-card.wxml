@@ -5,11 +5,7 @@
 <view class="trip-card" bindtap="handleTap" style="{{trip.style || ''}}">
   <!-- 封面图片区域，带渐变遮罩 -->
   <view class="card-cover">
-    <image
-      class="cover-image"
-      src="{{trip.coverImage || 'https://picsum.photos/800/400?random=' + trip.id}}"
-      mode="aspectFill"
-    />
+    <destination-cover trip="{{trip}}" />
     <view class="cover-overlay"></view>
     <!-- 状态标签 -->
     <view class="status-tag" style="background: {{statusColorMap[trip.status] || 'var(--text-hint)'}}">

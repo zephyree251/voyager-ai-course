@@ -54,5 +54,7 @@
   "sitemapLocation": "sitemap.json",
   "style": "v2",
   "lazyCodeLoading": "requiredComponents",
-  "usingComponents": {}
+  "usingComponents": {
+    "destination-cover": "/components/destination-cover/destination-cover"
+  }
 }

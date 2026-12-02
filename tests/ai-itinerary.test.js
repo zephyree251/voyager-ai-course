@@ -2,10 +2,11 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { once } = require('node:events')
 const { createServer } = require('../server/itinerary-api')
+const { retrieveTravelKnowledge, formatTravelKnowledge } = require('../server/rag')
 const { generateOnlineItinerary } = require('../services/ai-itinerary-service')
 
 const trip = {
-  id: 'local_trip', destination: '杭州', startDate: '2026-12-01', endDate: '2026-12-02',
+  id: 'local_trip', destination: '东京', startDate: '2026-12-01', endDate: '2026-12-02',
   days: 2, peopleCount: 2, totalBudget: 1800, notes: '少走路', diary: ['local-only']
 }
 const day = {
@@ -35,6 +36,10 @@ test('小程序请求经后端调用模型，回传可展示的每日活动且�
     env: { AI_API_KEY: 'test-key' },
     fetchModel: async (target, options) => {
       upstream = { target: target.href, headers: options.headers, request: JSON.parse(options.body) }
+      const userMessage = JSON.parse(upstream.request.messages[1].content)
+      assert.equal(userMessage.trip.destination, '东京')
+      assert.match(userMessage.retrievedTravelKnowledge, /维基导游/)
+      assert.ok(userMessage.retrievedTravelKnowledge.length > 100)
       return modelResponse({ itinerary: [day, day] })
     }
   })
@@ -50,12 +55,26 @@ test('小程序请求经后端调用模型，回传可展示的每日活动且�
   assert.equal(upstream.target, 'https://api.deepseek.com/chat/completions')
   assert.equal(upstream.headers.Authorization, 'Bearer test-key')
   const input = JSON.parse(upstream.request.messages[1].content)
-  assert.equal(input.totalBudget, 1800)
-  assert.equal(input.notes, '少走路')
-  assert.equal('diary' in input || 'id' in input, false)
+  assert.equal(input.trip.totalBudget, 1800)
+  assert.equal(input.trip.notes, '少走路')
+  assert.equal('diary' in input.trip || 'id' in input.trip, false)
   assert.deepEqual(plan.map(d => d.date), ['2026-12-01', '2026-12-02'])
   assert.deepEqual(plan[0].activities.map(a => a.time), ['09:30', '14:00'])
   assert.notEqual(plan[0].activities[0].id, plan[1].activities[0].id)
+})
+
+test('RAG 按目的地隔离资料，未知城市不带入其他城市内容', () => {
+  const retrieved = retrieveTravelKnowledge({ destination: '东京', style: 'family' }, { limit: 6 })
+  assert.equal(retrieved.matched, true)
+  assert.ok(retrieved.documents.length > 0)
+  assert.ok(retrieved.documents.every(item => item.destination.startsWith('东京')))
+  const context = formatTravelKnowledge(retrieved)
+  assert.match(context, /维基导游/)
+  assert.match(context, /\[1\]/)
+
+  const unknown = retrieveTravelKnowledge({ destination: '不存在的城市' })
+  assert.equal(unknown.matched, false)
+  assert.match(formatTravelKnowledge(unknown), /没有该目的地的资料/)
 })
 
 test('过长或无效的行程不会触发模型请求', async t => {

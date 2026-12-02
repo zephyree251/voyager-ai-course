@@ -1,17 +1,17 @@
 <view class="place-card" bind:tap="onTap">
-  <image class="place-image" src="{{place.image}}" mode="aspectFill" lazy-load />
+  <image wx:if="{{place.image}}" class="place-image" src="{{place.image}}" mode="aspectFill" lazy-load />
   <view class="place-info">
     <view class="place-header">
       <text class="place-name">{{place.name}}</text>
       <text class="tag tag-green">{{place.type}}</text>
     </view>
     <view class="place-meta">
-      <view class="rating">
+      <view class="rating" wx:if="{{place.rating}}">
         <text class="star">★</text>
         <text class="rating-num">{{place.rating}}</text>
       </view>
       <text class="price" wx:if="{{place.price > 0}}">¥{{place.price}}</text>
-      <text class="price free" wx:else>免费</text>
+      <text class="price free" wx:elif="{{place.price === 0}}">免费</text>
     </view>
     <view class="place-actions">
       <view class="action-btn {{place.favorite ? 'active' : ''}}" catch:tap="onFavorite">

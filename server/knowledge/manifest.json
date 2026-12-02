@@ -1,0 +1,27 @@
+{
+  "name": "zhwikivoyage-travel-kb",
+  "description": "Travel knowledge base distilled from the Chinese Wikivoyage dump into destination-section chunks for retrieval-augmented itinerary generation.",
+  "source": "Chinese Wikivoyage (中文维基导游)",
+  "sourceUrl": "https://zh.wikivoyage.org/",
+  "dumpUrl": "https://dumps.wikimedia.org/zhwikivoyage/latest/zhwikivoyage-latest-pages-articles.xml.bz2",
+  "dumpFile": "zhwikivoyage-latest-pages-articles.xml.bz2",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "内容来自中文维基导游（CC BY-SA 4.0），经清洗、繁简转换与分块处理。",
+  "builtAt": "2026-11-25",
+  "pages": 5602,
+  "chunks": 26472,
+  "destinations": 4291,
+  "aliases": 1650,
+  "chars": 6661007,
+  "gradeA": 23314,
+  "gradeB": 3158,
+  "builder": "server/knowledge/build_kb.py",
+  "notes": [
+    "Only main-namespace, non-redirect pages are used.",
+    "see/do/eat/drink/sleep/buy listing templates are rendered to text (name, description, hours, price, address) instead of being stripped.",
+    "Traditional characters are converted to simplified with OpenCC TSCharacters; 1650 traditional titles are kept as destination aliases.",
+    "Each chunk is one destination section, capped at 700 characters.",
+    "Background sections (history/geography/climate) keep only their first two paragraphs."
+  ]
+}

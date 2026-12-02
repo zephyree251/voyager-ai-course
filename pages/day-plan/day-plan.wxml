@@ -147,7 +147,7 @@
           <view>
             <text class="font-md font-bold text-primary" style="display: block;">预计花费</text>
             <text class="font-sm text-secondary mt-xs" style="display: block;">
-              {{dayData.estimatedCost ? '¥' + dayData.estimatedCost : '暂无预算'}}
+              {{dayData.estimatedCost >= 0 && dayData.estimatedCost != null ? '¥' + dayData.estimatedCost : '暂无费用估算'}}
             </text>
           </view>
         </view>

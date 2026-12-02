@@ -7,6 +7,7 @@
       <view class="overview-main">
         <text class="overview-label">总预算</text>
         <text class="overview-total">¥{{overview.totalBudget}}</text>
+        <text class="overview-label">{{overview.itineraryEstimateText}}</text>
       </view>
       <view class="overview-row">
         <view class="overview-item">

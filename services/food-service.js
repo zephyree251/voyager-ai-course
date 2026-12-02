@@ -11,6 +11,8 @@
 
 const { getStorage, setStorage } = require('../utils/storage-utils')
 const { generateId } = require('../utils/mock-utils')
+const { getTripById } = require('./trip-service')
+const { recommendForTrip } = require('./trip-recommendations')
 
 /** 本地存储键名 */
 const STORAGE_KEY = 'food'
@@ -253,7 +255,12 @@ function _saveFood(foods) {
  * @returns {Array<Object>} 美食列表
  */
 function getFoodByTripId(tripId) {
-  return _loadFood().filter(f => f.tripId === tripId)
+  const allFoods = _loadFood()
+  const existing = allFoods.filter(food => food.tripId === tripId)
+  if (existing.length) return existing
+  const recommended = recommendForTrip(getTripById(tripId), 'food')
+  if (recommended.length) _saveFood([...allFoods, ...recommended])
+  return recommended
 }
 
 /**
@@ -325,7 +332,7 @@ function addFoodReview(id, review) {
  * @returns {Array<Object>} 收藏的美食列表
  */
 function getFavoriteFoods(tripId) {
-  return _loadFood().filter(f => f.tripId === tripId && f.favorite)
+  return getFoodByTripId(tripId).filter(food => food.favorite)
 }
 
 module.exports = {

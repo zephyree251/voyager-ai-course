@@ -52,7 +52,7 @@
       </view>
 
       <block wx:if="{{selectedFood}}">
-        <image class="detail-image" src="{{selectedFood.image}}" mode="aspectFill" />
+        <image wx:if="{{selectedFood.image}}" class="detail-image" src="{{selectedFood.image}}" mode="aspectFill" />
         <view class="detail-body">
           <view class="detail-row">
             <text class="detail-name">{{selectedFood.name}}</text>
@@ -60,7 +60,7 @@
           </view>
           <view class="detail-meta">
             <text class="detail-price">{{selectedFood.priceRange}}</text>
-            <view class="rating">
+            <view class="rating" wx:if="{{selectedFood.rating}}">
               <text class="star">★</text>
               <text class="rating-num">{{selectedFood.rating}}</text>
             </view>

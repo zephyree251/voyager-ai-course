@@ -4,7 +4,7 @@
   "description": "AI-Powered Travel Planning Assistant — WeChat Mini Program",
   "private": true,
   "scripts": {
-    "test": "node tests/run-tests.js && node --test tests/ai-itinerary.test.js",
+    "test": "node tests/run-tests.js && node --test tests/ai-itinerary.test.js tests/knowledge.test.js",
     "start:ai": "node server/itinerary-api.js"
   },
   "repository": {

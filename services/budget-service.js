@@ -19,7 +19,8 @@
 
 const { getStorage, setStorage } = require('../utils/storage-utils')
 const { generateId } = require('../utils/mock-utils')
-const { MOCK_TRIPS } = require('../data/mock-trips')
+const { getTripById } = require('./trip-service')
+const { itineraryCostText } = require('../utils/itinerary-cost')
 const BUDGET_KEY = 'budgets'
 const EXPENSE_KEY = 'expenses'
 
@@ -61,10 +62,10 @@ const BUDGET_CATEGORIES = [
  * @returns {Promise<Object>} 预算概览
  */
 async function getBudgetOverview(tripId) {
-  const trip = MOCK_TRIPS.find(t => t.id === tripId)
-  const expenses = await getExpenses(tripId)
-  const totalSpent = expenses.reduce((sum, e) => sum + e.amount, 0)
-  const totalBudget = trip ? trip.totalBudget : 25000
+  const trip = getTripById(tripId)
+  const expenses = readExpenses(tripId)
+  const totalSpent = sumExpenses(expenses)
+  const totalBudget = Number(trip && trip.totalBudget) || 0
 
   const categoryBreakdown = BUDGET_CATEGORIES.map(cat => {
     const catExpenses = expenses.filter(e => e.category === cat.key)
@@ -78,6 +79,7 @@ async function getBudgetOverview(tripId) {
 
   return {
     totalBudget,
+    itineraryEstimateText: itineraryCostText(trip && trip.itinerary || []),
     totalSpent,
     remaining: totalBudget - totalSpent,
     percentage: totalBudget > 0 ? Math.round((totalSpent / totalBudget) * 100) : 0,
@@ -92,6 +94,10 @@ async function getBudgetOverview(tripId) {
  * @returns {Promise<Array>} 消费记录列表（按日期降序）
  */
 async function getExpenses(tripId) {
+  return readExpenses(tripId)
+}
+
+function readExpenses(tripId) {
   let allExpenses = getStorage(EXPENSE_KEY)
   if (!allExpenses) {
     allExpenses = MOCK_EXPENSES
@@ -100,6 +106,14 @@ async function getExpenses(tripId) {
   return allExpenses
     .filter(e => e.tripId === tripId)
     .sort((a, b) => new Date(b.date) - new Date(a.date))
+}
+
+function getTotalSpent(tripId) {
+  return sumExpenses(readExpenses(tripId))
+}
+
+function sumExpenses(expenses) {
+  return expenses.reduce((sum, expense) => sum + expense.amount, 0)
 }
 
 /**
@@ -516,6 +530,7 @@ function getBudgetSuggestion(totalBudget, days, destination = '') {
 
 module.exports = {
   getBudgetOverview,
+  getTotalSpent,
   getExpenses,
   addExpense,
   deleteExpense,

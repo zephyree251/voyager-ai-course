@@ -1,0 +1,24 @@
+{
+  "name": "enwikivoyage-supplement",
+  "description": "English Wikivoyage chunks used only when the Chinese corpus is thin for a destination.",
+  "source": "English Wikivoyage",
+  "sourceUrl": "https://en.wikivoyage.org/",
+  "dumpUrl": "https://dumps.wikimedia.org/enwikivoyage/latest/enwikivoyage-latest-pages-articles.xml.bz2",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "builtAt": "2026-11-25",
+  "mapping": "zhwiki langlinks table (3617 zh->en pairs, 318 KB)",
+  "pages": 2064,
+  "chunks": 35143,
+  "destinations": 2064,
+  "chars": 18362676,
+  "gradeA": 30629,
+  "gradeB": 4514,
+  "builder": "server/knowledge/build_kb_en.py",
+  "notes": [
+    "Only pages that beat their Chinese counterpart on length are kept (2064 of 3416 mapped).",
+    "destination holds the simplified Chinese name, destination_en the English title, so no query translation is needed.",
+    "Per-section quotas (see 12 / eat 8 / sleep 6 / get around 5) stop airport and rail text from crowding out sights.",
+    "Chunks are capped at 900 characters."
+  ]
+}
